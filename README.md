@@ -50,6 +50,7 @@ An end-to-end deep learning system that classifies tea leaf diseases from images
 ## Model Performance
 
 **Model v5.1** — EfficientNet-B3, trained with Focal Loss, MixUp augmentation, and background-swap regularisation.
+Scores are on a held-out test set of 100 images (15% stratified split).
 
 | Class | Precision | Recall | F1-Score | Support |
 |-------|-----------|--------|----------|---------|
@@ -61,6 +62,9 @@ An end-to-end deep learning system that classifies tea leaf diseases from images
 
 <details>
 <summary><b>Robustness Evaluation</b></summary>
+
+Each scenario is scored on its own random 50-image sample of the test set, so the baseline (88%)
+differs from the full-test-set accuracy above (84%).
 
 | Scenario | Accuracy | Macro F1 |
 |----------|----------|----------|
@@ -103,7 +107,7 @@ pip install -r requirements.txt
 
 ### Model Setup
 
-Download the trained model files and place them in the `models/` directory:
+The trained model files are not in this repository and are available on request. Place them in the `models/` directory:
 
 - `v5.1.keras` — EfficientNet-B3 classifier
 - `backbone_extractor.keras` — Feature extractor for Grad-CAM
@@ -129,8 +133,8 @@ uvicorn main:app --reload --port 8000
 │   ├── database.py               # SQLAlchemy models and database setup
 │   └── auth.py                   # User authentication (bcrypt)
 ├── models/
-│   ├── v5.1.keras                # Trained EfficientNet-B3 classifier
-│   ├── backbone_extractor.keras  # Grad-CAM feature extractor
+│   ├── v5.1.keras                # Trained classifier (not committed, available on request)
+│   ├── backbone_extractor.keras  # Grad-CAM feature extractor (not committed)
 │   └── class_indices.json        # Class label → index mapping
 ├── notebook/
 │   ├── train.py                  # Full training pipeline (Colab)
